@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sistema IA 2025 – Dashboard creativo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Fuente DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f6f7;
+      --bg-main: #ffffff;
+      --bg-card: #ffffff;
+      --border-soft: #e1e1e6;
+      --accent: #111111;
+      --accent-soft: #303038;
+      --muted: #8c8c95;
+      --radius-card: 4px;
+      --shadow-soft: 0 0 0 rgba(0,0,0,0);
+      --shadow-hover: 0 0 0 rgba(0,0,0,0);
+      --chip-bg: #f3f3f5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #050509;
+        --bg-main: #050509;
+        --bg-card: #101019;
+        --border-soft: rgba(255,255,255,0.12);
+        --accent: #f5f5ff;
+        --accent-soft: #d1d1e0;
+        --muted: #8e8ea5;
+        --chip-bg: #181824;
+      }
+
+      body {
+        color-scheme: dark;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: #f5f5f7;
+      color: var(--accent);
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    /* SIDEBAR – limpio tipo Brandidentity */
+    .sidebar {
+      padding-top: 4px;
+      position: sticky;
+      top: 24px;
+      height: fit-content;
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .sidebar-logo {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .sidebar-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: rgba(0,0,0,0.06);
+      margin: 4px 0 14px;
+    }
+
+    .sidebar-section-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 18px;
+    }
+
+    .nav-link {
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 5px 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.02em;
+      position: relative;
+    }
+
+    .nav-link span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: transparent;
+      flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,0.18);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.16s ease;
+    }
+
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    .nav-link.active span.dot {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .nav-link.active::after {
+      width: 40px;
+    }
+
+    .nav-link:hover:not(.active) {
+      color: var(--accent-soft);
+      opacity: 0.9;
+    }
+
+    .sidebar-footer {
+      margin-top: 22px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 200px;
+    }
+
+    .sidebar-footer strong {
+      font-weight: 600;
+    }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      padding: 4px 0 24px;
+    }
+
+    header {
+      margin-bottom: 30px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding-bottom: 18px;
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--bg) 95%, transparent),
+        color-mix(in srgb, var(--bg) 100%, transparent)
+      );
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(15,15,20,0.05);
+    }
+
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .app-title {
+      font-size: 2.6rem;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+    }
+
+    .search-block {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .search-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255,255,255,0.9);
+      margin: 0 auto;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .search-input-wrap {
+        background: rgba(10,10,18,0.96);
+      }
+    }
+
+    .search-input-wrap span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    #globalSearch {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 0.8rem;
+      font-family: inherit;
+      color: var(--accent);
+    }
+
+    #globalSearch::placeholder {
+      color: #b6b6bf;
+    }
+
+    .filters-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .filter-pill {
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--border-soft) 80%, transparent);
+      padding: 4px 13px;
+      font-size: 0.76rem;
+      background: #ffffff;
+      color: #555;
+      cursor: pointer;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .filter-pill {
+        background: rgba(15,15,25,0.94);
+        color: var(--muted);
+      }
+    }
+
+    .filter-pill.active {
+      background: #111111;
+      color: #fff;
+      border-color: #111111;
+    }
+
+    main {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 52px; /* separación grande entre bloques */
+    }
+
+    .section {
+      padding: 0;
+      background: transparent;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 0.72rem; /* 11-12px */
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .section-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px; /* gutter más grande */
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-soft);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.14s ease, transform 0.12s ease, opacity 0.14s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      box-shadow: var(--shadow-soft); /* 0 */
+    }
+
+    .card:hover {
+      border-color: color-mix(in srgb, var(--border-soft) 70%, #000 10%);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-hover); /* sigue siendo 0 en light */
+    }
+
+    .card.dragging {
+      opacity: 0.75;
+      transform: scale(0.98);
+      cursor: grabbing;
+    }
+
+    .card-tag {
+      font-size: 0.72rem; /* subtítulo pequeño */
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-size: 1.15rem; /* ~18-19px */
+      font-weight: 580;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 2px;
+    }
+
+    .card-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .btn-link {
+      font-size: 0.78rem;
+      padding: 3px 0;
+      border-radius: 0;
+      border: none;
+      background: transparent;
+      text-decoration: none;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .btn-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.16s ease;
+    }
+
+    .btn-link span.icon {
+      font-size: 0.9rem;
+    }
+
+    .btn-link:hover::after {
+      width: 100%;
+    }
+
+    .btn-delete {
+      margin-left: auto;
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(220,0,0,0.35);
+      background: rgba(255,240,240,0.95);
+      color: #a02222;
+      cursor: pointer;
+    }
+
+    .btn-delete:hover {
+      background: #ffebeb;
+      border-color: rgba(200,0,0,0.6);
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .new-link-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .new-link-form input,
+    .new-link-form textarea,
+    .new-link-form select {
+      font-family: inherit;
+      font-size: 0.78rem;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      outline: none;
+      background: rgba(255,255,255,0.92);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .new-link-form input,
+      .new-link-form textarea,
+      .new-link-form select {
+        background: rgba(12,12,20,0.96);
+      }
+    }
+
+    .new-link-form textarea {
+      resize: vertical;
+      min-height: 42px;
+    }
+
+    .new-link-form input:focus,
+    .new-link-form textarea:focus,
+    .new-link-form select:focus {
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .btn-add {
+      justify-self: flex-start;
+      font-size: 0.8rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .btn-add:hover {
+      background: #000;
+    }
+
+    footer {
+      margin-top: 34px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (max-width: 960px) {
+      .app-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .sidebar {
+        width: 100%;
+        position: static;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        order: -1;
+      }
+      .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .nav-link {
+        font-size: 0.76rem;
+        padding-right: 18px;
+      }
+      .sidebar-footer {
+        max-width: 100%;
+      }
+      header {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px;
+      }
+      .main-area {
+        padding: 6px 0 18px;
+      }
+      .app-title {
+        font-size: 2rem;
+      }
+      .header-top {
+        align-items: center;
+      }
+      .search-block {
+        max-width: 100%;
+      }
+      .search-label {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">FLOW · 2025</div>
+      <div class="sidebar-title">Sistema IA 2025</div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-label">Secciones</div>
+      <nav class="sidebar-nav">
+        <button class="nav-link active" data-target="section-ia"><span class="dot"></span>IA Central</button>
+        <button class="nav-link" data-target="section-design"><span class="dot"></span>Imagen &amp; Diseño</button>
+        <button class="nav-link" data-target="section-video"><span class="dot"></span>Vídeo &amp; Motion</button>
+        <button class="nav-link" data-target="section-audio"><span class="dot"></span>Audio &amp; Música</button>
+        <button class="nav-link" data-target="section-web"><span class="dot"></span>Web &amp; Organización</button>
+        <button class="nav-link" data-target="section-refs"><span class="dot"></span>Referencias diseño</button>
+        <button class="nav-link" data-target="section-personal-refs"><span class="dot"></span>Mis referencias</button>
+        <button class="nav-link" data-target="section-assets"><span class="dot"></span>Recursos visuales</button>
+        <button class="nav-link" data-target="section-custom"><span class="dot"></span>Añadir link</button>
+      </nav>
+      <div class="sidebar-footer">
+        <strong>Tip:</strong> arrastra las tarjetas para ordenar, borra lo que no usas y añade solo lo esencial.
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+      <header>
+        <div class="header-top">
+          <div>
+            <div class="badge">Dashboard de trabajo · 2025</div>
+            <h1 class="app-title">Sistema IA 2025</h1>
+          </div>
+          <div class="search-block">
+            <div class="search-label">Buscar en todos los recursos</div>
+            <div class="search-input-wrap">
+              <span>⌕</span>
+              <input
+                type="search"
+                id="globalSearch"
+                placeholder="Filtra por nombre, tipo o descripción…"
+                oninput="applyGlobalFilters()"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="filters-row">
+          <button class="filter-pill active" data-type-filter="all" onclick="setTypeFilter('all', this)">Todo</button>
+          <button class="filter-pill" data-type-filter="ia" onclick="setTypeFilter('ia', this)">IA</button>
+          <button class="filter-pill" data-type-filter="imagen" onclick="setTypeFilter('imagen', this)">Imagen / Diseño</button>
+          <button class="filter-pill" data-type-filter="video" onclick="setTypeFilter('video', this)">Vídeo / Motion</button>
+          <button class="filter-pill" data-type-filter="audio" onclick="setTypeFilter('audio', this)">Audio / Música</button>
+          <button class="filter-pill" data-type-filter="web" onclick="setTypeFilter('web', this)">Web / Organización</button>
+          <button class="filter-pill" data-type-filter="refs" onclick="setTypeFilter('refs', this)">Referencias</button>
+          <button class="filter-pill" data-type-filter="assets" onclick="setTypeFilter('assets', this)">Recursos visuales</button>
+        </div>
+      </header>
+
+      <main>
+        <!-- IA CENTRAL -->
+        <section class="section" id="section-ia">
+          <div class="section-header">
+            <h2 class="section-title">IA Central</h2>
+            <div class="section-note">Texto largo y corto, prompts, estructura y exploración.</div>
+          </div>
+          <div class="card-grid" id="iaGrid">
+            <article class="card" data-initial="true" data-type="ia">
+              <div class="card-tag">Modelo principal</div>
+              <h3 class="card-title">Claude</h3>
+              <p class="card-desc">
+                Textos profundos, campañas, conceptos de marca, guiones y prompts maestros bien estructurados.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Creatividad + estrategia</span>
+                <a class="btn-link" href="https://claude.ai" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="ia">
+              <div class="card-tag">IA rápida</div>
+              <h3 class="card-title">GPT (modo rápido)</h3>
+              <p class="card-desc">
+                Limpieza de texto, resúmenes, listas, bullets y variaciones cortas. Ideal para tareas mecánicas.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Operativo</span>
+                <a class="btn-link" href="https://chatgpt.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="ia">
+              <div class="card-tag">Móvil · Google</div>
+              <h3 class="card-title">Gemini</h3>
+              <p class="card-desc">
+                Notas rápidas, resúmenes y consultas desde el teléfono, conectado a Google One y Drive.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Uso en movilidad</span>
+                <a class="btn-link" href="https://gemini.google.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="ia">
+              <div class="card-tag">IA para stories</div>
+              <h3 class="card-title">Lummi</h3>
+              <p class="card-desc">
+                Presentaciones y vídeo-storytelling a partir de texto, guiones y estructuras de contenido.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Pitch / Stories</span>
+                <a class="btn-link" href="https://www.lummi.ai/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="ia">
+              <div class="card-tag">Búsqueda visual IA</div>
+              <h3 class="card-title">Same Energy</h3>
+              <p class="card-desc">
+                Buscador visual por “vibración” de imagen. Útil para encontrar mood y referencias cercanas.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Referencia visual</span>
+                <a class="btn-link" href="https://same.energy/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- IMAGEN & DISEÑO -->
+        <section class="section" id="section-design">
+          <div class="section-header">
+            <h2 class="section-title">Imagen &amp; Diseño</h2>
+            <div class="section-note">Campañas, KV, portadas, visuales y composición.</div>
+          </div>
+          <div class="card-grid" id="designGrid">
+            <article class="card" data-initial="true" data-type="imagen">
+              <div class="card-tag">Generador visual</div>
+              <h3 class="card-title">Adobe Firefly</h3>
+              <p class="card-desc">
+                Imagen profesional para campañas, KV, portadas y moodboards, integrado en Creative Cloud.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Imagen pro</span>
+                <a class="btn-link" href="https://firefly.adobe.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="imagen">
+              <div class="card-tag">Edición final</div>
+              <h3 class="card-title">Photoshop</h3>
+              <p class="card-desc">
+                Composición, generative fill, retoque y arte final. Punto de cierre de piezas gráficas.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Arte final</span>
+                <a class="btn-link" href="https://creativecloud.adobe.com/apps/all/desktop" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="imagen">
+              <div class="card-tag">Visual etéreo</div>
+              <h3 class="card-title">Krea</h3>
+              <p class="card-desc">
+                Luz volumétrica, niebla, texturas vivas y loops animados para fondos y visuales atmosféricos.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Estética suave</span>
+                <a class="btn-link" href="https://www.krea.ai" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIDEO & MOTION -->
+        <section class="section" id="section-video">
+          <div class="section-header">
+            <h2 class="section-title">Vídeo &amp; Motion</h2>
+            <div class="section-note">Sesiones, reels, motion simple y vídeo experimental.</div>
+          </div>
+          <div class="card-grid" id="videoGrid">
+            <article class="card" data-initial="true" data-type="video">
+              <div class="card-tag">Montaje</div>
+              <h3 class="card-title">Premiere Pro</h3>
+              <p class="card-desc">
+                Edición de vídeo profesional para proyectos, sesiones y piezas editoriales.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Montaje pro</span>
+                <a class="btn-link" href="https://creativecloud.adobe.com/apps/all/desktop" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="video">
+              <div class="card-tag">Animación IA</div>
+              <h3 class="card-title">Firefly Video</h3>
+              <p class="card-desc">
+                Convierte imágenes estáticas en loops suaves y motion simple para reels y fondos en movimiento.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Loops suaves</span>
+                <a class="btn-link" href="https://firefly.adobe.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="video">
+              <div class="card-tag">Vídeo rápido</div>
+              <h3 class="card-title">CapCut</h3>
+              <p class="card-desc">
+                Reels verticales, subtítulos automáticos y ediciones rápidas para redes sociales.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Contenido social</span>
+                <a class="btn-link" href="https://www.capcut.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="video">
+              <div class="card-tag">IA experimental</div>
+              <h3 class="card-title">Runway (free)</h3>
+              <p class="card-desc">
+                Transiciones oníricas, expansión de escenas y efectos IA para piezas más experimentales.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Exploración</span>
+                <a class="btn-link" href="https://runwayml.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- AUDIO & MÚSICA -->
+        <section class="section" id="section-audio">
+          <div class="section-header">
+            <h2 class="section-title">Audio &amp; Música</h2>
+            <div class="section-note">Ambient, soundscapes, edición y limpieza.</div>
+          </div>
+          <div class="card-grid" id="audioGrid">
+            <article class="card" data-initial="true" data-type="audio">
+              <div class="card-tag">Generador musical</div>
+              <h3 class="card-title">Suno</h3>
+              <p class="card-desc">
+                Ambient, texturas, soundscapes y pistas para vídeos, sesiones y proyectos personales.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Ambient / Experimental</span>
+                <a class="btn-link" href="https://suno.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="audio">
+              <div class="card-tag">Edición de audio</div>
+              <h3 class="card-title">Adobe Audition</h3>
+              <p class="card-desc">
+                Limpieza de grabaciones, reducción de ruido, EQ y mastering rápido.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Limpieza / Master</span>
+                <a class="btn-link" href="https://creativecloud.adobe.com/apps/all/desktop" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- WEB & ORGANIZACIÓN -->
+        <section class="section" id="section-web">
+          <div class="section-header">
+            <h2 class="section-title">Web &amp; Organización</h2>
+            <div class="section-note">Sitios, archivos, documentación y sistema.</div>
+          </div>
+          <div class="card-grid" id="webGrid">
+            <article class="card" data-initial="true" data-type="web">
+              <div class="card-tag">Webs &amp; landings</div>
+              <h3 class="card-title">Framer</h3>
+              <p class="card-desc">
+                Prototipos, landings y páginas para proyectos personales o de cliente.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Web rápida</span>
+                <a class="btn-link" href="https://www.framer.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="web">
+              <div class="card-tag">Archivos &amp; backup</div>
+              <h3 class="card-title">Google Drive</h3>
+              <p class="card-desc">
+                Estructura de carpetas para proyectos, clientes y archivos personales. Centro de todo tu material.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Sistema de archivos</span>
+                <a class="btn-link" href="https://drive.google.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="web">
+              <div class="card-tag">Docs &amp; guías</div>
+              <h3 class="card-title">Notion</h3>
+              <p class="card-desc">
+                Documentación de procesos, guías, checklists y notas de trabajo.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Documentación</span>
+                <a class="btn-link" href="https://www.notion.so" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- REFERENCIAS DE DISEÑO (GENERALES) -->
+        <section class="section" id="section-refs">
+          <div class="section-header">
+            <h2 class="section-title">Referencias de diseño</h2>
+            <div class="section-note">Inspiración visual, branding, editorial y UI.</div>
+          </div>
+          <div class="card-grid" id="refsGrid">
+            <article class="card" data-initial="true" data-type="refs">
+              <div class="card-tag">Portfolios</div>
+              <h3 class="card-title">Behance</h3>
+              <p class="card-desc">
+                Proyectos de diseño, branding, motion, editorial y exploraciones visuales de todo el mundo.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Referencia general</span>
+                <a class="btn-link" href="https://www.behance.net" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="refs">
+              <div class="card-tag">UI / Producto</div>
+              <h3 class="card-title">Dribbble</h3>
+              <p class="card-desc">
+                UI, producto digital, microinteracciones y tendencias visuales para apps y webs.
+              </p>
+              <div class="card-footer">
+                <span class="pill">UI / Digital</span>
+                <a class="btn-link" href="https://dribbble.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="refs">
+              <div class="card-tag">Moodboards</div>
+              <h3 class="card-title">Savee</h3>
+              <p class="card-desc">
+                Biblioteca personal de referencias, moodboards y hallazgos visuales en un solo lugar.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Curaduría propia</span>
+                <a class="btn-link" href="https://savee.it" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="refs">
+              <div class="card-tag">Exploración</div>
+              <h3 class="card-title">Cosmos</h3>
+              <p class="card-desc">
+                Referencias de diseño, producto, identidad y experiencias visuales cuidadas.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Selección curada</span>
+                <a class="btn-link" href="https://cosmos.so" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="refs">
+              <div class="card-tag">Branding</div>
+              <h3 class="card-title">The Brand Identity</h3>
+              <p class="card-desc">
+                Estudio de identidades visuales contemporáneas, proyectos, tipografía y enfoque editorial.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Identidad</span>
+                <a class="btn-link" href="https://the-brandidentity.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="refs">
+              <div class="card-tag">Editorial</div>
+              <h3 class="card-title">Visual Journal</h3>
+              <p class="card-desc">
+                Selección curada de proyectos visuales, fotografía, editorial y diseño contemporáneo.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Visual / Editorial</span>
+                <a class="btn-link" href="https://visualjournal.it" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- REFERENCIAS PERSONALES CON FILTRO -->
+        <section class="section" id="section-personal-refs">
+          <div class="section-header">
+            <h2 class="section-title">Mis referencias</h2>
+            <div class="section-note">Links que quieres revisar con calma, ordenables y filtrables.</div>
+          </div>
+
+          <div class="filter-row">
+            <span class="filter-label">Filtrar por categoría:</span>
+            <select id="refFilter" onchange="filterPersonalRefs(); applyGlobalFilters();">
+              <option value="todas">Todas</option>
+              <option value="diseno">Diseño</option>
+              <option value="direccion_arte">Dirección de arte</option>
+              <option value="ilustracion">Ilustración</option>
+              <option value="fotografia">Fotografía</option>
+              <option value="otro">Otro</option>
+            </select>
+            <span class="hint">Arrastra las tarjetas para ordenarlas en el orden en que quieres verlas.</span>
+          </div>
+
+          <div class="card-grid" id="personalRefsGrid">
+            <article class="card" data-category="diseno" data-initial="true" data-type="refs">
+              <div class="card-tag">Diseño</div>
+              <h3 class="card-title">Portfolio · Layout editorial</h3>
+              <p class="card-desc">
+                Referencia de layout editorial limpio, tipografía sobria y ritmo visual tranquilo.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Para revisar</span>
+                <a class="btn-link" href="https://example.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-category="fotografia" data-initial="true" data-type="refs">
+              <div class="card-tag">Fotografía</div>
+              <h3 class="card-title">Serie foto · Luz invernal</h3>
+              <p class="card-desc">
+                Referencia para atmósferas: luz fría, niebla, grano suave y sensación meditativa.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Mood visual</span>
+                <a class="btn-link" href="https://example.com" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- RECURSOS VISUALES -->
+        <section class="section" id="section-assets">
+          <div class="section-header">
+            <h2 class="section-title">Recursos visuales</h2>
+            <div class="section-note">Stock, ilustración, iconos, archivos históricos y marketplaces.</div>
+          </div>
+          <div class="card-grid" id="assetsGrid">
+            <!-- Ilustración / vectores -->
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">GetIllustrations</h3>
+              <p class="card-desc">
+                Packs de ilustraciones vectoriales y personajes para webs, apps y presentaciones.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Packs premium</span>
+                <a class="btn-link" href="https://getillustrations.com/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Scribbbles</h3>
+              <p class="card-desc">
+                Garabatos vectoriales orgánicos para fondos, UI y composiciones con trazo suelto.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Doodles orgánicos</span>
+                <a class="btn-link" href="https://www.scribbbles.design/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Iconos &amp; más</div>
+              <h3 class="card-title">Icons8</h3>
+              <p class="card-desc">
+                Iconos, ilustraciones y fotos de stock listas para UI, presentaciones y prototipos.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Iconos / Ilustración</span>
+                <a class="btn-link" href="https://icons8.com/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">unDraw</h3>
+              <p class="card-desc">
+                Ilustraciones SVG abiertas, editables y fáciles de integrar en webs y productos.
+              </p>
+              <div class="card-footer">
+                <span class="pill">SVG libres</span>
+                <a class="btn-link" href="https://undraw.co/illustrations" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">ManyPixels</h3>
+              <p class="card-desc">
+                Galería de ilustraciones consistentes para interfaces, landings y decks.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Galería SVG</span>
+                <a class="btn-link" href="https://www.manypixels.co/gallery" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">DrawKit</h3>
+              <p class="card-desc">
+                Ilustraciones vectoriales y escenas completas para productos digitales y presentaciones.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Escenas vectoriales</span>
+                <a class="btn-link" href="https://www.drawkit.com/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Stubborn</h3>
+              <p class="card-desc">
+                Ilustraciones con carácter y estilo propio para marcas más expresivas.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Ilustración con carácter</span>
+                <a class="btn-link" href="https://stubborn.fun/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Open Doodles</h3>
+              <p class="card-desc">
+                Doodles abiertos y libres para interfaces, presentaciones y piezas editoriales.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Doodles libres</span>
+                <a class="btn-link" href="https://www.opendoodles.com/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Storyset</h3>
+              <p class="card-desc">
+                Ilustraciones personalizables por estilo, color y animación para proyectos digitales.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Ilustración animable</span>
+                <a class="btn-link" href="https://storyset.com/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Fresh Folk</h3>
+              <p class="card-desc">
+                Personajes modulares y escenas para ilustrar diversidad en proyectos digitales.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Personajes</span>
+                <a class="btn-link" href="https://fresh-folk.com/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Free Illustrations</h3>
+              <p class="card-desc">
+                Biblioteca de ilustraciones gratuitas curadas, listas para descargar.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Ilustración free</span>
+                <a class="btn-link" href="https://freeillustrations.xyz/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">IllustrationKit</h3>
+              <p class="card-desc">
+                Packs de ilustración vectorial y escenas listas para integrar en productos.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Packs vectoriales</span>
+                <a class="btn-link" href="https://illustrationkit.com/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Black Illustrations</h3>
+              <p class="card-desc">
+                Packs centrados en diversidad afro y escenas de oficina y vida cotidiana.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Diversidad</span>
+                <a class="btn-link" href="https://www.blackillustrations.com/illustrations/the-office-hustle-illustration-pack-official" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">HumANITIES</h3>
+              <p class="card-desc">
+                Ilustraciones editoriales con enfoque humano, perfectas para proyectos conceptuales.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Editorial</span>
+                <a class="btn-link" href="https://levinunnink.gumroad.com/l/humanities-illustrations" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Doodles / shapes -->
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Doodles</div>
+              <h3 class="card-title">Doodle Ipsum</h3>
+              <p class="card-desc">
+                Generador de doodles aleatorios para maquetas, layouts y wireframes.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Placeholder visual</span>
+                <a class="btn-link" href="https://doodleipsum.com/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Doodles</div>
+              <h3 class="card-title">SVG Doodles</h3>
+              <p class="card-desc">
+                Doodles en SVG listos para integrar en proyectos y personalizar por color.
+              </p>
+              <div class="card-footer">
+                <span class="pill">SVG doodles</span>
+                <a class="btn-link" href="https://svgdoodles.com/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Craftwork / packs UI -->
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Packs UI</div>
+              <h3 class="card-title">Onfire · Craftwork</h3>
+              <p class="card-desc">
+                UI kits, componentes y recursos premium para productos digitales.
+              </p>
+              <div class="card-footer">
+                <span class="pill">UI premium</span>
+                <a class="btn-link" href="https://onfire.craftwork.design/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Stickers</div>
+              <h3 class="card-title">Open Stickers</h3>
+              <p class="card-desc">
+                Stickers y elementos visuales listos para drops, presentaciones y UIs.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Stickers</span>
+                <a class="btn-link" href="https://openstickers.craftwork.design//?ref=263" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Avatares</div>
+              <h3 class="card-title">Userpics</h3>
+              <p class="card-desc">
+                Avatares ilustrados para equipos, perfiles o landing pages.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Avatares</span>
+                <a class="btn-link" href="https://userpics.craftwork.design/?ref=263" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Set de ilustración diversos -->
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Illlustrations.co</h3>
+              <p class="card-desc">
+                Ilustraciones minimalistas gratuitas para webs y productos.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Free minimal</span>
+                <a class="btn-link" href="https://illlustrations.co/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Pixeltrue</h3>
+              <p class="card-desc">
+                Packs de ilustración listos para landing pages, SaaS y apps.
+              </p>
+              <div class="card-footer">
+                <span class="pill">SaaS friendly</span>
+                <a class="btn-link" href="https://www.pixeltrue.com/packs" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Delesign Free Graphics</h3>
+              <p class="card-desc">
+                Ilustraciones, iconos y diseños gratuitos para proyectos rápidos.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Free assets</span>
+                <a class="btn-link" href="https://free-designs.delesign.com/free-designs/graphics/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Absurd Design</h3>
+              <p class="card-desc">
+                Ilustraciones surrealistas y absurdas, perfectas para conceptos más artísticos.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Surreal</span>
+                <a class="btn-link" href="https://absurd.design/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Lukasz Adam</h3>
+              <p class="card-desc">
+                Ilustraciones y iconos gratuitos, limpios y listos para usar.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Free &amp; simple</span>
+                <a class="btn-link" href="https://lukaszadam.com/illustrations" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-initial="true" data-type="assets">
+              <div class="card-tag">Ilustración</div>
+              <h3 class="card-title">Reshot Vectors</h3>
+              <p class="card-desc">
+                Biblioteca de ilustraciones vectoriales gratuitas para proyectos rápidos.
+              </p>
+              <div class="card-footer">
+                <span class="pill">Vectors free</span>
+                <a class="btn-link" href="https://www.reshot.com/free-vector-illustrations/" target="_blank" rel="noopener">
+                  <span class="icon">↗</span><span>Abrir</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Recursively truncated due to length -->
+          </div>
+        </section>
+
+        <!-- ZONA DE NUEVOS LINKS -->
+        <section class="section" id="section-custom">
+          <div class="section-header">
+            <h2 class="section-title">Añadir link</h2>
+            <div class="section-note">Convertir accesos nuevos en tarjetas, guardadas en este navegador.</div>
+          </div>
+          <div class="flex-row" style="margin-bottom:8px;">
+            <span class="hint">
+              Completa los campos y pulsa “Añadir tarjeta”. Elige la sección destino.
+              Si eliges “Mis referencias”, marca también una categoría.
+            </span>
+          </div>
+          <form class="new-link-form" onsubmit="addCustomCard(event)">
+            <select id="newSection">
+              <option value="customCardGrid" selected>Zona de nuevos links</option>
+              <option value="iaGrid">IA Central</option>
+              <option value="designGrid">Imagen &amp; Diseño</option>
+              <option value="videoGrid">Vídeo &amp; Motion</option>
+              <option value="audioGrid">Audio &amp; Música</option>
+              <option value="webGrid">Web &amp; Organización</option>
+              <option value="refsGrid">Referencias de diseño</option>
+              <option value="personalRefsGrid">Mis referencias</option>
+              <option value="assetsGrid">Recursos visuales</option>
+            </select>
+            <select id="newCategory">
+              <option value="">Categoría (solo “Mis referencias”)</option>
+              <option value="diseno">Diseño</option>
+              <option value="direccion_arte">Dirección de arte</option>
+              <option value="ilustracion">Ilustración</option>
+              <option value="fotografia">Fotografía</option>
+              <option value="otro">Otro</option>
+            </select>
+            <input type="text" id="newTag" placeholder="Etiqueta (ej. Referencia, Cliente)" />
+            <input type="text" id="newTitle" placeholder="Título del link" required />
+            <input type="url" id="newUrl" placeholder="https://..." required />
+            <textarea id="newDesc" placeholder="Descripción breve (opcional)"></textarea>
+            <button type="submit" class="btn-add">
+              <span>＋</span><span>Añadir tarjeta</span>
+            </button>
+          </form>
+          <div id="customCardGrid" class="card-grid" data-type="refs"></div>
+        </section>
+      </main>
+
+      <footer>
+        Sistema IA 2025 · Dashboard personal · HTML estático + localStorage.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'dashboardIA2025_layout_v9';
+    let currentTypeFilter = 'all';
+
+    function initDraggableCards() {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        if (!card.getAttribute('draggable')) {
+          card.setAttribute('draggable', 'true');
+          card.addEventListener('dragstart', () => {
+            card.classList.add('dragging');
+          });
+          card.addEventListener('dragend', () => {
+            card.classList.remove('dragging');
+            saveLayout();
+          });
+        }
+      });
+
+      const grids = document.querySelectorAll('.card-grid');
+      grids.forEach(grid => {
+        grid.addEventListener('dragover', e => {
+          e.preventDefault();
+          const afterElement = getDragAfterElement(grid, e.clientY);
+          const draggable = document.querySelector('.dragging');
+          if (!draggable) return;
+          if (afterElement == null) {
+            grid.appendChild(draggable);
+          } else {
+            grid.insertBefore(draggable, afterElement);
+          }
+        });
+      });
+    }
+
+    function getDragAfterElement(container, y) {
+      const draggableElements = [...container.querySelectorAll('.card:not(.dragging)')];
+
+      return draggableElements.reduce(
+        (closest, child) => {
+          const box = child.getBoundingClientRect();
+          const offset = y - box.top - box.height / 2;
+          if (offset < 0 && offset > closest.offset) {
+            return { offset: offset, element: child };
+          } else {
+            return closest;
+          }
+        },
+        { offset: Number.NEGATIVE_INFINITY, element: null }
+      ).element;
+    }
+
+    function addCustomCard(event) {
+      event.preventDefault();
+      const tag = document.getElementById('newTag').value.trim() || 'Custom';
+      const title = document.getElementById('newTitle').value.trim();
+      const url = document.getElementById('newUrl').value.trim();
+      const desc = document.getElementById('newDesc').value.trim() || 'Enlace personalizado.';
+      const sectionId = document.getElementById('newSection').value || 'customCardGrid';
+      const category = document.getElementById('newCategory').value || '';
+
+      if (!title || !url) return;
+
+      const grid = document.getElementById(sectionId) || document.getElementById('customCardGrid');
+
+      let type = 'refs';
+      const sectionTypeMap = {
+        'iaGrid': 'ia',
+        'designGrid': 'imagen',
+        'videoGrid': 'video',
+        'audioGrid': 'audio',
+        'webGrid': 'web',
+        'refsGrid': 'refs',
+        'personalRefsGrid': 'refs',
+        'assetsGrid': 'assets',
+        'customCardGrid': 'refs'
+      };
+      type = sectionTypeMap[sectionId] || 'refs';
+
+      const cardData = {
+        sectionId,
+        tag,
+        title,
+        desc,
+        pill: 'Custom',
+        url,
+        isCustom: true,
+        category,
+        type
+      };
+      const card = createCardElement(cardData);
+
+      grid.prepend(card);
+
+      document.getElementById('newTag').value = '';
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newUrl').value = '';
+      document.getElementById('newDesc').value = '';
+      document.getElementById('newSection').value = 'customCardGrid';
+      document.getElementById('newCategory').value = '';
+
+      initDraggableCards();
+      saveLayout();
+      applyGlobalFilters();
+    }
+
+    function deleteCard(button) {
+      const card = button.closest('.card');
+      if (card) {
+        card.remove();
+        saveLayout();
+      }
+    }
+
+    function createCardElement(data) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      if (data.isInitial) {
+        card.dataset.initial = 'true';
+      }
+      if (data.category) {
+        card.dataset.category = data.category;
+      }
+      if (data.type) {
+        card.dataset.type = data.type;
+      }
+
+      const safeTag = data.tag || '';
+      const safeTitle = data.title || '';
+      const safeDesc = data.desc || '';
+      const safePill = data.pill || '';
+      const safeUrl = data.url || '#';
+
+      card.innerHTML = `
+        <div class="card-tag">${safeTag}</div>
+        <h3 class="card-title">${safeTitle}</h3>
+        <p class="card-desc">${safeDesc}</p>
+        <div class="card-footer">
+          ${safePill ? `<span class="pill">${safePill}</span>` : ''}
+          ${safeUrl ? `
+          <a class="btn-link" href="${safeUrl}" target="_blank" rel="noopener">
+            <span class="icon">↗</span><span>Abrir</span>
+          </a>` : ''}
+          ${data.isCustom ? `<button type="button" class="btn-delete" onclick="deleteCard(this)">Borrar</button>` : ''}
+        </div>
+      `;
+      return card;
+    }
+
+    function serializeLayout() {
+      const grids = document.querySelectorAll('.card-grid');
+      const cardsData = [];
+      grids.forEach(grid => {
+        const sectionId = grid.id;
+        const cards = grid.querySelectorAll('.card');
+        cards.forEach(card => {
+          const tagEl = card.querySelector('.card-tag');
+          const titleEl = card.querySelector('.card-title');
+          const descEl = card.querySelector('.card-desc');
+          const pillEl = card.querySelector('.pill');
+          const linkEl = card.querySelector('.btn-link');
+          const isCustom = !!card.querySelector('.btn-delete');
+          cardsData.push({
+            sectionId,
+            tag: tagEl ? tagEl.textContent.trim() : '',
+            title: titleEl ? titleEl.textContent.trim() : '',
+            desc: descEl ? descEl.textContent.trim() : '',
+            pill: pillEl ? pillEl.textContent.trim() : '',
+            url: linkEl ? linkEl.getAttribute('href') : '',
+            isCustom,
+            isInitial: card.dataset.initial === 'true',
+            category: card.dataset.category || '',
+            type: card.dataset.type || ''
+          });
+        });
+      });
+      return { version: 9, cards: cardsData };
+    }
+
+    function saveLayout() {
+      try {
+        const layout = serializeLayout();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(layout));
+      } catch (e) {
+        console.warn('No se pudo guardar el layout en localStorage', e);
+      }
+    }
+
+    function loadLayout() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          initDraggableCards();
+          tagBaseTypes();
+          saveLayout();
+          filterPersonalRefs();
+          applyGlobalFilters();
+          return;
+        }
+        const data = JSON.parse(raw);
+        if (!data || !Array.isArray(data.cards)) {
+          initDraggableCards();
+          tagBaseTypes();
+          filterPersonalRefs();
+          applyGlobalFilters();
+          return;
+        }
+
+        const grids = document.querySelectorAll('.card-grid');
+        grids.forEach(grid => {
+          grid.innerHTML = '';
+        });
+
+        data.cards.forEach(cardData => {
+          const grid = document.getElementById(cardData.sectionId);
+          if (!grid) return;
+          const card = createCardElement(cardData);
+          if (cardData.category) {
+            card.dataset.category = cardData.category;
+          }
+          if (cardData.type) {
+            card.dataset.type = cardData.type;
+          }
+          grid.appendChild(card);
+        });
+
+        initDraggableCards();
+        filterPersonalRefs();
+        applyGlobalFilters();
+      } catch (e) {
+        console.warn('No se pudo cargar el layout desde localStorage', e);
+        initDraggableCards();
+        tagBaseTypes();
+        filterPersonalRefs();
+        applyGlobalFilters();
+      }
+    }
+
+    function tagBaseTypes() {
+      const grids = document.querySelectorAll('.card-grid');
+      grids.forEach(grid => {
+        const sectionId = grid.id;
+        const cards = grid.querySelectorAll('.card');
+        const sectionTypeMap = {
+          'iaGrid': 'ia',
+          'designGrid': 'imagen',
+          'videoGrid': 'video',
+          'audioGrid': 'audio',
+          'webGrid': 'web',
+          'refsGrid': 'refs',
+          'personalRefsGrid': 'refs',
+          'assetsGrid': 'assets',
+          'customCardGrid': 'refs'
+        };
+        const type = sectionTypeMap[sectionId] || 'refs';
+        cards.forEach(card => {
+          if (!card.dataset.type) {
+            card.dataset.type = type;
+          }
+        });
+      });
+    }
+
+    function filterPersonalRefs() {
+      const select = document.getElementById('refFilter');
+      if (!select) return;
+      const value = select.value;
+      const grid = document.getElementById('personalRefsGrid');
+      if (!grid) return;
+
+      const cards = grid.querySelectorAll('.card');
+      cards.forEach(card => {
+        const cat = card.dataset.category || '';
+        if (value === 'todas' || value === '' || value === cat) {
+          card.dataset.refFiltered = 'show';
+        } else {
+          card.dataset.refFiltered = 'hide';
+        }
+      });
+    }
+
+    function setTypeFilter(type, button) {
+      currentTypeFilter = type;
+      const pills = document.querySelectorAll('.filter-pill');
+      pills.forEach(p => p.classList.remove('active'));
+      if (button) button.classList.add('active');
+      applyGlobalFilters();
+    }
+
+    function applyGlobalFilters() {
+      const searchValue = (document.getElementById('globalSearch').value || '').toLowerCase().trim();
+      const cards = document.querySelectorAll('.card');
+
+      cards.forEach(card => {
+        const type = card.dataset.type || '';
+        const inType =
+          currentTypeFilter === 'all' ||
+          currentTypeFilter === '' ||
+          type === currentTypeFilter;
+
+        const inRefFilter =
+          !card.closest('#personalRefsGrid') ||
+          (card.dataset.refFiltered || 'show') === 'show';
+
+        const titleEl = card.querySelector('.card-title');
+        const descEl = card.querySelector('.card-desc');
+        const tagEl = card.querySelector('.card-tag');
+        const text =
+          ((titleEl && titleEl.textContent) || '') +
+          ' ' +
+          ((descEl && descEl.textContent) || '') +
+          ' ' +
+          ((tagEl && tagEl.textContent) || '');
+        const inSearch =
+          !searchValue || text.toLowerCase().includes(searchValue);
+
+        if (inType && inRefFilter && inSearch) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function setupSidebarNav() {
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          const targetId = link.dataset.target;
+          if (!targetId) return;
+
+          links.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+
+          const section = document.getElementById(targetId);
+          if (section) {
+            const rect = section.getBoundingClientRect();
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const offset = rect.top + scrollTop - 110;
+            window.scrollTo({ top: offset, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setupSidebarNav();
+      loadLayout();
+    });
+  </script>
+</body>
+</html>
